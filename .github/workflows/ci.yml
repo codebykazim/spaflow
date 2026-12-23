@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Start SQL Server with a one-off password
+        run: |
+          password="Ci1!$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          docker run -d --name sql -p 1433:1433 -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=$password" \
+            mcr.microsoft.com/mssql/server:2022-latest
+          server="Server=localhost;User Id=sa;Password=$password;TrustServerCertificate=True"
+          echo "SPAFLOW_TEST_SQL=$server" >> "$GITHUB_ENV"
+          for i in $(seq 1 60); do
+            docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$password" -Q "SELECT 1" && exit 0
+            sleep 2
+          done
+          exit 1
+
+      - run: dotnet test SpaFlow.slnx
+      - run: npm ci && npm test && npm run build
+        working-directory: frontend
+      - run: npm ci && npm test
+        working-directory: e2e

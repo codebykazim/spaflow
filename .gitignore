@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+bin/
+obj/
+.vs/
+TestResults/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+!.env.example

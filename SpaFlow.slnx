@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/SpaFlow.Api/SpaFlow.Api.csproj" />
+    <Project Path="backend/SpaFlow.Application/SpaFlow.Application.csproj" />
+    <Project Path="backend/SpaFlow.Database/SpaFlow.Database.csproj" />
+    <Project Path="backend/SpaFlow.Domain/SpaFlow.Domain.csproj" />
+    <Project Path="backend/SpaFlow.Infrastructure/SpaFlow.Infrastructure.csproj" />
+    <Project Path="backend/SpaFlow.Tests/SpaFlow.Tests.csproj" />
+  </Folder>
+</Solution>
