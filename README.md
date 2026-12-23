@@ -135,7 +135,6 @@ Serving it to other machines needs HTTPS in front: the sign-in cookie is only se
 - No screens for spa settings or the audit log.
 - Demo accounts are the only seed data; the first Super Admin of a real installation has no setup path yet.
 - Pickers list at most 100 items.
-- The CI workflow has never run.
 - Security and accessibility gaps are listed in [docs/06-hardening.md](docs/06-hardening.md).
 
 Planning documents: [docs/](docs/README.md). History: [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).

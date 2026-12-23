@@ -8,7 +8,9 @@ and screenshots. Checked from a clean copy of the repository on an empty databas
 - The API runs as `spaflow_app`, not as `sa`.
 - Seen once per start on this machine: the Docker VM clock was 74 s ahead and then stepped back, so a token just
   issued was refused as "not yet valid". It is the machine's clock, and the web app refreshes and retries on 401.
-- Not done: the CI workflow has never run (no GitHub repository), and nothing is deployed.
+- The first CI run found a race in the sign-out browser test (it left the page before sign-out finished); fixed,
+  and CI passes.
+- Not done: nothing is deployed.
 
 ## 2026-12-24: M7 hardening
 
