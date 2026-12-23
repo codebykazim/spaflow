@@ -35,6 +35,8 @@ test('the session survives a reload and ends on sign out', async ({ page }) => {
   await expect(page.getByText('admin@lotus.test')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Sign out' }).click();
+  // Leaving before the sign-in page appears would cancel the sign-out request.
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   await page.goto('/users');
   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 });
