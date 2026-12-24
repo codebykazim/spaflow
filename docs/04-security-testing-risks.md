@@ -69,4 +69,3 @@ Jest with Vite needs `babel-jest`, and `import.meta.env` must be isolated in one
 | Scope is large | unfinished project | vertical slices; each milestone is demonstrable |
 | Business logic split between C# and T-SQL | hard to maintain | rule of thumb: concurrency-critical checks in SQL, calculations and policy in C# |
 | SQL Server container needs memory; Docker is not running now | setup friction | develop against the local SQL Server, verify compose before milestone 8 |
-| AI-generated code is wrong | hidden defects | review, tests run before any claim, record real findings in DEVELOPMENT_LOG.md |
