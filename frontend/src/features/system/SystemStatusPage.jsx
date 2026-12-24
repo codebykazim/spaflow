@@ -10,7 +10,9 @@ export function SystemStatusPage() {
 
   return (
     <Stack maw={640}>
-      <Title order={2}>System status</Title>
+      <Title order={1} size="h3">
+        System status
+      </Title>
       {isPending && <Loader aria-label="Checking system status" />}
       {isError && (
         <Alert color="red" title="The API could not be reached">
